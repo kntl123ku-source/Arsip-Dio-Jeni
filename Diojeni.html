@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dio & Jeni</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #FFE8EF 0%, #FFF3E0 50%, #E8F4FF 100%);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    overflow-x: hidden;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFDFB;
+    border-radius: 28px;
+    padding: 36px 28px;
+    box-shadow: 0 20px 50px rgba(255, 150, 180, 0.25), 0 2px 8px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+    animation: rise 0.7s ease-out;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, #FFD3E0 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .status-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF9EBB, #FFB199);
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    color: #4A3B45;
+    margin-bottom: 4px;
+    line-height: 1.15;
+  }
+
+  .subtitle {
+    color: #B98A9A;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .met-date {
+    background: #FFF6F2;
+    border: 1px dashed #FFC7D6;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #7A5C68;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .met-date .dot { font-size: 18px; }
+
+  .profiles {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .profile {
+    flex: 1;
+    background: #FBF7FF;
+    border-radius: 18px;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+  }
+
+  .profile.dio { background: #EEF6FF; }
+  .profile.jeni { background: #FFF0F5; }
+
+  .profile .avatar {
+    width: 48px; height: 48px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .profile.dio .avatar { background: linear-gradient(135deg,#8EC5FF,#6FA8FF); }
+  .profile.jeni .avatar { background: linear-gradient(135deg,#FFA8C4,#FF8FAE); }
+
+  .profile .name {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: #4A3B45;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .profile .birth {
+    font-size: 12px;
+    color: #9A8792;
+    margin-bottom: 8px;
+  }
+
+  .profile .hobby {
+    font-size: 12px;
+    color: #6B5560;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    padding: 6px 8px;
+  }
+
+  .promise {
+    background: linear-gradient(135deg, #FFE1EA, #FFEAD8);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #8A4A5F;
+    line-height: 1.5;
+  }
+
+  .promise .emoji {
+    display: inline-block;
+    animation: pop 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2) rotate(-6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; }
+    .promise .emoji { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="status-tag">STATUS: TTM</span>
+    <h1>Dio & Jeni</h1>
+    <p class="subtitle">Cerita kecil tentang kita berdua</p>
+
+    <div class="met-date">
+      <span class="dot">📌</span>
+      <span>Awal bertemu: <strong>22 Juli 2026</strong></span>
+    </div>
+
+    <div class="profiles">
+      <div class="profile dio">
+        <div class="avatar">D</div>
+        <div class="name">Dio</div>
+        <div class="birth">26 Nov 2013</div>
+        <div class="hobby">🚲 Bersepeda</div>
+      </div>
+      <div class="profile jeni">
+        <div class="avatar">J</div>
+        <div class="name">Jeni</div>
+        <div class="birth">23 Jan 2013</div>
+        <div class="hobby">🎮 Main game</div>
+      </div>
+    </div>
+
+    <div class="promise">
+      Kita janji nggak bakal asing <span class="emoji">😘</span>
+    </div>
+  </div>
+
+</body>
+</html>
